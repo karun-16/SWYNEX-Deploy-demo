@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWYNEX | Demo Deployment</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, "Segoe UI", Arial, sans-serif;
+            background: #f3f6fb;
+            color: #172033;
+        }
+
+        header {
+            background: #111c35;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 21px;
+            letter-spacing: .3px;
+        }
+
+        header p {
+            color: #b8c7e4;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .status {
+            background: #164d3b;
+            color: #a7f3d0;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #68758a;
+            font-size: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .card, .panel {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 12px;
+            padding: 21px;
+        }
+
+        .card span {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .card h3 {
+            font-size: 27px;
+            margin-top: 12px;
+            color: #172c50;
+        }
+
+        .panel {
+            margin-bottom: 22px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .panel-heading h3 {
+            font-size: 17px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        select, input {
+            padding: 9px 12px;
+            border: 1px solid #d8dfeb;
+            border-radius: 7px;
+            background: white;
+            color: #26364d;
+            outline: none;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px 12px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #718096;
+            font-weight: 600;
+            background: #f8fafc;
+        }
+
+        .tag {
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eaf1ff;
+            color: #315da8;
+            font-size: 11px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8994a6;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        #message {
+            color: #b45309;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            main {
+                margin-top: 25px;
+                padding: 0 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>SWYNEX | Cloud Demo</h1>
+        <p>Simulated Web Deployment · Task 02</p>
+    </div>
+    <div class="status">● Local Sandbox</div>
+</header>
+
+<main>
+    <section class="intro">
+        <h2>Deployment Overview</h2>
+        <p>Practice dataset monitoring and resource usage summary.</p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <span>Total Records</span>
+            <h3 id="totalRecords">—</h3>
+        </div>
+        <div class="card">
+            <span>Total Requests</span>
+            <h3 id="totalRequests">—</h3>
+        </div>
+        <div class="card">
+            <span>Total Storage (GB)</span>
+            <h3 id="totalStorage">—</h3>
+        </div>
+        <div class="card">
+            <span>Average Unit Cost</span>
+            <h3 id="averageCost">—</h3>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Practice Data Records</h3>
+            <div class="filters">
+                <select id="componentFilter">
+                    <option value="">All Components</option>
+                </select>
+                <select id="environmentFilter">
+                    <option value="">All Environments</option>
+                </select>
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search records..."
+                    aria-label="Search records"
+                >
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Component</th>
+                        <th>Environment</th>
+                        <th>Requests</th>
+                        <th>Storage (GB)</th>
+                        <th>Unit Cost</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTable">
+                    <tr>
+                        <td colspan="6">Loading practice data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>Deployment Information</h3>
+        </div>
+        <p style="color:#68758a; font-size:14px; line-height:1.8">
+            Environment: Local sandbox<br>
+            Data source: Supplied synthetic practice dataset<br>
+            Backend: Python HTTP server<br>
+            Access: Localhost only — no public deployment or credentials used
+        </p>
+    </section>
+</main>
+
+<div class="footer">
+    SWYNEX Cloud Computing Internship · Task 02 · Simulated Project
+</div>
+
+<script>
+    let allRecords = [];
+
+    const table = document.getElementById("dataTable");
+    const componentFilter = document.getElementById("componentFilter");
+    const environmentFilter = document.getElementById("environmentFilter");
+    const searchInput = document.getElementById("searchInput");
+    const message = document.getElementById("message");
+
+    function addOptions(select, values) {
+        values.forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+        });
+    }
+
+    function renderTable() {
+        const component = componentFilter.value;
+        const environment = environmentFilter.value;
+        const search = searchInput.value.trim().toLowerCase();
+
+        const filtered = allRecords.filter(row => {
+            const matchesComponent =
+                !component || row.component === component;
+
+            const matchesEnvironment =
+                !environment || row.environment === environment;
+
+            const matchesSearch =
+                Object.values(row).some(value =>
+                    String(value).toLowerCase().includes(search)
+                );
+
+            return matchesComponent &&
+                   matchesEnvironment &&
+                   matchesSearch;
+        });
+
+        table.replaceChildren();
+
+        if (filtered.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 6;
+            td.textContent = "No matching records found.";
+            tr.appendChild(td);
+            table.appendChild(tr);
+            return;
+        }
+
+        filtered.forEach((row, index) => {
+            const tr = document.createElement("tr");
+            const values = [
+                index + 1,
+                row.component,
+                row.environment,
+                row.requests.toLocaleString(),
+                row.storage_gb,
+                row.unit_cost
+            ];
+
+            values.forEach((value, i) => {
+                const td = document.createElement("td");
+
+                if (i === 1 || i === 2) {
+                    const span = document.createElement("span");
+                    span.className = "tag";
+                    span.textContent = value;
+                    td.appendChild(span);
+                } else {
+                    td.textContent = value;
+                }
+
+                tr.appendChild(td);
+            });
+
+            table.appendChild(tr);
+        });
+    }
+
+    async function loadDashboard() {
+        try {
+            const response = await fetch("/api/data");
+
+            if (!response.ok) {
+                throw new Error("Server returned HTTP " + response.status);
+            }
+
+            const result = await response.json();
+
+            if (result.status !== "success") {
+                throw new Error(result.message || "Unable to load data.");
+            }
+
+            allRecords = result.records;
+            const summary = result.summary;
+
+            document.getElementById("totalRecords").textContent =
+                summary.total_records.toLocaleString();
+
+            document.getElementById("totalRequests").textContent =
+                summary.total_requests.toLocaleString();
+
+            document.getElementById("totalStorage").textContent =
+                summary.total_storage_gb.toLocaleString();
+
+            document.getElementById("averageCost").textContent =
+                summary.average_unit_cost.toFixed(2);
+
+            addOptions(componentFilter, summary.components);
+            addOptions(environmentFilter, summary.environments);
+
+            renderTable();
+            message.textContent =
+                "Successfully loaded " + allRecords.length +
+                " practice records.";
+
+        } catch (error) {
+            table.replaceChildren();
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 6;
+            td.textContent = "Unable to load demo data.";
+            tr.appendChild(td);
+            table.appendChild(tr);
+            message.textContent = error.message;
+        }
+    }
+
+    componentFilter.addEventListener("change", renderTable);
+    environmentFilter.addEventListener("change", renderTable);
+    searchInput.addEventListener("input", renderTable);
+
+    loadDashboard();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+test_T01_normal_input (test_validation.TestDemoValidation.test_T01_normal_input) ... ok
+test_T02_empty_input (test_validation.TestDemoValidation.test_T02_empty_input) ... ok
+test_T02_missing_column (test_validation.TestDemoValidation.test_T02_missing_column) ... ok
+test_T03_constraint_violation (test_validation.TestDemoValidation.test_T03_constraint_violation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK

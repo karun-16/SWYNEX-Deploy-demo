@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,24 records accepted with zero errors,24 records accepted with zero errors,PASS,evidence/validation-suite.txt
+T02,Missing or empty input,Reject empty data and missing required columns,Empty input rejected; missing unit_cost column rejected,PASS,evidence/validation-suite.txt
+T03,Constraint violation,Reject unsupported component and negative requests,Unsupported component and negative requests rejected,PASS,evidence/validation-suite.txt
