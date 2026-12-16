@@ -4,6 +4,6 @@ test_T02_missing_column (test_validation.TestDemoValidation.test_T02_missing_col
 test_T03_constraint_violation (test_validation.TestDemoValidation.test_T03_constraint_violation) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.015s
+Ran 4 tests in 0.019s
 
 OK
